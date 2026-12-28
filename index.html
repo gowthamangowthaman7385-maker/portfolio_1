@@ -49,6 +49,51 @@ footer{padding:3rem 0 5rem}
 .light nav{background:#fffd}.light pre{color:#5b21b6}
 #load{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:var(--bg);font:800 5rem Sora,sans-serif;color:#8b5cf6;pointer-events:none;animation:out .5s .6s forwards}
 @keyframes out{to{opacity:0;visibility:hidden}}
+
+/* Portfolio typography and interaction accents */
+:root{--violet:#b7a4ff;--blue:#85baff;--aqua:#61e6ee;--line:#a4b4ff29;--wash:#9281ff19;--soft:#b5b6c4;--accent:var(--aqua)}
+:root.light{--violet:#663ac4;--blue:#2455b8;--aqua:#006d7b;--line:#3b377527;--wash:#7351e910;--soft:#47546b}
+::selection{background:#5137af;color:white}
+.hero>div:first-child>p:first-child{color:var(--violet);font-weight:600}
+ .hero>div:first-child{container-type:inline-size}
+h1{font-size:clamp(2.25rem,6vw,4.55rem);font-size:min(13.5cqw,4.55rem);letter-spacing:-.055em}
+h1,h2,.quote h2{width:fit-content;max-width:100%;line-height:1.16;color:var(--ink);background:none}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ h1,h2,.quote h2{background-image:linear-gradient(105deg,var(--ink) 5%,var(--violet) 35%,var(--blue) 50%,var(--aqua) 68%,var(--ink) 98%);background-size:185% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;transition:background-position .65s ease}
+ h1,.quote h2{background-position:25% center}
+}
+.role{color:var(--aqua)}
+mark,#skills h3,#about>h3,#education>h3{color:var(--violet)}
+mark:nth-of-type(even),#skills h3:nth-of-type(even){color:var(--aqua)}
+nav{box-shadow:0 0 0 1px var(--line)}
+nav :is(a,button){position:relative;transition:color .2s}
+nav :is(a,button)::after{content:"";position:absolute;inset:auto 0 -3px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--violet),var(--aqua));transform:scaleX(0);transition:transform .24s ease}
+nav :focus-visible{color:var(--aqua)}
+nav :focus-visible::after{transform:scaleX(1)}
+.card,.chips span,.btn.alt{box-shadow:inset 0 0 0 1px var(--line)}
+.card,.chips span,.btn,h3,mark{transition:color .22s,background-color .22s,box-shadow .25s,transform .25s}
+.card h3,li h3,#project h3{margin-bottom:.65rem}
+#project .two>div:first-child,.tile:nth-child(even){--accent:var(--violet)}
+#project h3{color:var(--accent)}
+#project .chips{margin-top:1.2rem}
+.chips span{font-size:.93rem;background:var(--wash)}
+.btn:not(.alt){background:linear-gradient(110deg,#7040d9,#395acb,#006c83);background-size:180% 100%;transition:background-position .4s,box-shadow .25s,transform .25s}
+.btn:focus-visible,.btn.alt:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--aqua)}
+#project .two>div:focus-within .card{box-shadow:inset 0 0 0 1px var(--accent)}
+@media(hover:hover) and (pointer:fine){
+ h1:hover,h2:hover,.quote h2:hover{background-position:100% center}
+ nav :is(a,button):hover,li:hover h3,.tile:hover h3,.btn.alt:hover{color:var(--accent)}
+ nav :is(a,button):hover::after{transform:scaleX(1)}
+ mark:hover,#project .two>div:hover h3{color:var(--ink)}
+ .chips span:hover,.btn.alt:hover,mark:hover{background-color:var(--wash);box-shadow:inset 0 -2px var(--accent)}
+ .chips span:hover{color:var(--accent);transform:translateY(-2px)}
+ .tile:hover,#project .two>div:hover .card{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--accent),0 12px 32px var(--wash)}
+ .btn:not(.alt):hover{background-position:100% center;box-shadow:0 6px 24px #4866ef45}
+}
+@media(max-width:780px){nav{gap:.35rem .85rem;border-radius:1.2rem}nav :is(a,button){font-size:.84rem}html{scroll-padding-top:8rem}}
+@media(prefers-reduced-motion:reduce),(hover:none){.tile:hover,.btn:hover,.social a:hover,.chips span:hover,#project .two>div:hover .card{transform:none}}
+@media(prefers-reduced-motion:reduce){nav :is(a,button)::after{transition:none}#load{display:none}}
+@media(forced-colors:active){h1,h2,.quote h2{color:CanvasText;background:none}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Gowthaman D", "jobTitle": "Software Developer", "sameAs": ["https://www.linkedin.com/in/gowthaman-d/", "https://github.com/gowthamangowthaman7385-maker"]}</script></head><body>
 <div id="load" aria-hidden="true">GD</div><canvas id="bg" aria-hidden="true"></canvas>
 <nav><a href="#top">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#project">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><button id="mode">Theme</button><button id="open">Terminal</button></nav>
